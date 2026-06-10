@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run HelloWorldQml",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/qt-6.9.1-macos/HelloWorldQml.app/Contents/MacOS/HelloWorldQml",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "CMake: build",
+      "stopAtEntry": false,
+      "MIMode": "lldb"
+    }
+  ]
+}

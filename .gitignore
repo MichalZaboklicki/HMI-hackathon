@@ -1,0 +1,6 @@
+build/
+.DS_Store
+*.user
+build.sh
+buildAndRun.sh
+CMakePresets.json
