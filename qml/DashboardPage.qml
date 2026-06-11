@@ -52,12 +52,6 @@ ScrollView {
                 Layout.fillWidth: true
                 spacing: 6
 
-                Label {
-                    Layout.fillWidth: true
-                    text: qsTr("Today")
-                    color: "#aab8c5"
-                    font.pixelSize: 14
-                }
 
                 Label {
                     Layout.fillWidth: true

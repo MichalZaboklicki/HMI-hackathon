@@ -8,8 +8,10 @@ ScrollView {
     required property int readinessScore
     property bool compact: false
     readonly property int plannerColumns: compact ? 1 : width < 980 ? 2 : 4
-    readonly property int plannerTileHeight: compact ? 92 : plannerColumns === 2 ? 116 : 190
-    readonly property int plannerPanelHeight: compact ? 520 : plannerColumns === 2 ? 360 : 320
+    readonly property int plannerTileHeight: compact ? 88 : plannerColumns === 2 ? 116 : 190
+    readonly property int plannerPanelHeight: compact ? 504 : plannerColumns === 2 ? 360 : 320
+
+    signal planSelected(int planIndex)
 
     contentWidth: availableWidth
 
@@ -79,10 +81,10 @@ ScrollView {
                 columnSpacing: 14
                 rowSpacing: 14
 
-                MetricTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; label: qsTr("Weight loss"); value: qsTr("Zone 2"); unit: qsTr("45 min"); accent: "#29d17d" }
-                MetricTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; label: qsTr("Running"); value: qsTr("Tempo"); unit: qsTr("6 km"); accent: "#ff7a59" }
-                MetricTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; label: qsTr("Muscle gain"); value: qsTr("Upper"); unit: qsTr("4 sets"); accent: "#ffd166" }
-                MetricTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; label: qsTr("General fitness"); value: qsTr("Mobility"); unit: qsTr("20 min"); accent: "#4aa3ff" }
+                WorkoutPlanTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; compact: coachPage.compact; label: qsTr("Weight loss"); value: qsTr("Zone 2"); unit: qsTr("45 min"); accent: "#29d17d"; onClicked: coachPage.planSelected(0) }
+                WorkoutPlanTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; compact: coachPage.compact; label: qsTr("Running"); value: qsTr("Tempo"); unit: qsTr("6 km"); accent: "#ff7a59"; onClicked: coachPage.planSelected(1) }
+                WorkoutPlanTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; compact: coachPage.compact; label: qsTr("Muscle gain"); value: qsTr("Upper"); unit: qsTr("4 sets"); accent: "#ffd166"; onClicked: coachPage.planSelected(2) }
+                WorkoutPlanTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; compact: coachPage.compact; label: qsTr("General fitness"); value: qsTr("Mobility"); unit: qsTr("20 min"); accent: "#4aa3ff"; onClicked: coachPage.planSelected(3) }
             }
         }
     }

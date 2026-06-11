@@ -32,6 +32,8 @@ qt_add_qml_module(FitnessTrackerHmi
         qml/RouteMap.qml
         qml/SectionPanel.qml
         qml/TrendBar.qml
+        qml/WorkoutPlanDetail.qml
+        qml/WorkoutPlanTile.qml
     RESOURCES
         icons/activity.png
         icons/coach.png
