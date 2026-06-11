@@ -14,7 +14,7 @@ int main(int argc, char *argv[])
         []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
 
-    engine.loadFromModule("HelloWorld", "Main");
+    engine.loadFromModule("FitnessTracker", "Main");
 
     return app.exec();
 }

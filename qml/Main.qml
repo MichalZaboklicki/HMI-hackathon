@@ -4,35 +4,148 @@ import QtQuick.Layouts
 
 ApplicationWindow {
     id: window
-    width: 640
-    height: 420
+
+    width: 405
+    height: 900
+    minimumWidth: 360
+    minimumHeight: 360
     visible: true
-    title: qsTr("Hello World QML")
+    title: qsTr("PulseFit HMI")
+    color: "#10151b"
+
+    property int selectedPage: 0
+    readonly property bool portraitMode: height >= width
+    readonly property int edgeMargin: portraitMode ? 12 : 18
+    readonly property int steps: 8420
+    readonly property int stepGoal: 10000
+    readonly property int activeMinutes: 64
+    readonly property int activeGoal: 90
+    readonly property int calories: 620
+    readonly property int calorieGoal: 780
+    readonly property real distanceKm: 6.8
+    readonly property int liveHeartRate: 118
+    readonly property int readinessScore: 82
+
+    function togglePhoneSize() {
+        if (window.portraitMode) {
+            window.width = 900
+            window.height = 405
+        } else {
+            window.width = 405
+            window.height = 900
+        }
+    }
 
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
-            GradientStop { position: 0.0; color: "#f8fbff" }
-            GradientStop { position: 1.0; color: "#dde8f5" }
+            GradientStop { position: 0.0; color: "#10151b" }
+            GradientStop { position: 1.0; color: "#16202a" }
         }
     }
 
-    ColumnLayout {
-        anchors.centerIn: parent
-        spacing: 18
+    RowLayout {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.leftMargin: window.edgeMargin
+        anchors.rightMargin: window.edgeMargin
+        anchors.topMargin: window.edgeMargin
+        anchors.bottomMargin: window.edgeMargin + (window.portraitMode ? 74 : 0)
+        spacing: window.portraitMode ? 0 : 18
 
-        Label {
-            Layout.alignment: Qt.AlignHCenter
-            text: qsTr("Hello, World!")
-            font.pixelSize: 42
-            font.bold: true
-            color: "#102033"
+        AppSidebar {
+            Layout.preferredWidth: window.portraitMode ? 0 : 220
+            Layout.fillHeight: true
+            visible: !window.portraitMode
+            selectedPage: window.selectedPage
+            readinessScore: window.readinessScore
+            onPageSelected: page => window.selectedPage = page
         }
 
-        Button {
-            Layout.alignment: Qt.AlignHCenter
-            text: qsTr("Click me")
-            onClicked: text = qsTr("Hello from QML")
+        StackLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            currentIndex: window.selectedPage
+
+            DashboardPage {
+                steps: window.steps
+                stepGoal: window.stepGoal
+                activeMinutes: window.activeMinutes
+                activeGoal: window.activeGoal
+                calories: window.calories
+                calorieGoal: window.calorieGoal
+                distanceKm: window.distanceKm
+                liveHeartRate: window.liveHeartRate
+                readinessScore: window.readinessScore
+                compact: window.portraitMode
+            }
+
+            ActivityPage {
+                compact: window.portraitMode
+            }
+
+            HealthPage {
+                liveHeartRate: window.liveHeartRate
+                compact: window.portraitMode
+            }
+
+            GoalsPage {
+                steps: window.steps
+                stepGoal: window.stepGoal
+                calories: window.calories
+                calorieGoal: window.calorieGoal
+                compact: window.portraitMode
+            }
+
+            CoachPage {
+                readinessScore: window.readinessScore
+                compact: window.portraitMode
+            }
+        }
+    }
+
+    AppBottomNav {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.leftMargin: window.edgeMargin
+        anchors.rightMargin: window.edgeMargin
+        anchors.bottomMargin: window.edgeMargin
+        height: 62
+        visible: window.portraitMode
+        selectedPage: window.selectedPage
+        onPageSelected: page => window.selectedPage = page
+    }
+
+    Button {
+        id: resizeButton
+
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.rightMargin: 16
+        anchors.bottomMargin: window.portraitMode ? 88 : 16
+        z: 10
+        width: 52
+        height: 52
+        text: window.portraitMode ? qsTr("Wide") : qsTr("Tall")
+        onClicked: window.togglePhoneSize()
+
+        contentItem: Label {
+            text: resizeButton.text
+            color: "#10151b"
+            font.pixelSize: 12
+            font.bold: true
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            elide: Text.ElideRight
+        }
+
+        background: Rectangle {
+            radius: 8
+            color: resizeButton.hovered ? "#7be0d6" : "#29d17d"
+            border.color: "#10151b"
         }
     }
 }
