@@ -65,9 +65,11 @@ ApplicationWindow {
             onPageSelected: page => window.selectedPage = page
         }
 
-        StackLayout {
+        SwipeView {
             Layout.fillWidth: true
             Layout.fillHeight: true
+            clip: true
+            interactive: false
             currentIndex: window.selectedPage
 
             DashboardPage {
