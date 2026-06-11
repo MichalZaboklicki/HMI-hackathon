@@ -33,6 +33,7 @@ Rectangle {
             spacing: 6
 
             Label {
+                Layout.fillWidth: true
                 text: metricTile.value
                 color: "#f5f8fb"
                 font.pixelSize: 30

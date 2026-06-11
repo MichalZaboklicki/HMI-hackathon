@@ -129,6 +129,7 @@ ApplicationWindow {
         z: 10
         width: 52
         height: 52
+        opacity: hovered ? 0.8 : 0.25
         text: window.portraitMode ? qsTr("Wide") : qsTr("Tall")
         onClicked: window.togglePhoneSize()
 

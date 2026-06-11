@@ -32,6 +32,13 @@ qt_add_qml_module(FitnessTrackerHmi
         qml/RouteMap.qml
         qml/SectionPanel.qml
         qml/TrendBar.qml
+    RESOURCES
+        icons/activity.png
+        icons/coach.png
+        icons/coach.svg
+        icons/dashboard.png
+        icons/goals.png
+        icons/health.png
 )
 
 set_target_properties(FitnessTrackerHmi PROPERTIES

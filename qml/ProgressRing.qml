@@ -12,23 +12,29 @@ Item {
 
     implicitWidth: 142
     implicitHeight: 142
+    readonly property real ringSize: Math.min(width, height)
+    readonly property real ringCenter: ringSize / 2
+    readonly property real ringRadius: Math.max(18, ringSize * 0.37)
+    readonly property real ringStroke: Math.max(7, ringSize * 0.07)
 
     Shape {
-        anchors.fill: parent
+        width: progressRing.ringSize
+        height: progressRing.ringSize
+        anchors.centerIn: parent
         layer.enabled: true
         layer.samples: 4
 
         ShapePath {
             strokeColor: "#2a3542"
-            strokeWidth: 10
+            strokeWidth: progressRing.ringStroke
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
 
             PathAngleArc {
-                centerX: 71
-                centerY: 71
-                radiusX: 52
-                radiusY: 52
+                centerX: progressRing.ringCenter
+                centerY: progressRing.ringCenter
+                radiusX: progressRing.ringRadius
+                radiusY: progressRing.ringRadius
                 startAngle: -90
                 sweepAngle: 360
             }
@@ -36,15 +42,15 @@ Item {
 
         ShapePath {
             strokeColor: progressRing.accent
-            strokeWidth: 10
+            strokeWidth: progressRing.ringStroke
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
 
             PathAngleArc {
-                centerX: 71
-                centerY: 71
-                radiusX: 52
-                radiusY: 52
+                centerX: progressRing.ringCenter
+                centerY: progressRing.ringCenter
+                radiusX: progressRing.ringRadius
+                radiusY: progressRing.ringRadius
                 startAngle: -90
                 sweepAngle: Math.max(0.02, Math.min(1.0, progressRing.progress)) * 360
             }
@@ -59,7 +65,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             text: progressRing.value
             color: "#f5f8fb"
-            font.pixelSize: 22
+            font.pixelSize: Math.max(16, progressRing.ringSize * 0.16)
             font.bold: true
         }
 
@@ -67,7 +73,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             text: progressRing.label
             color: "#aab8c5"
-            font.pixelSize: 12
+            font.pixelSize: Math.max(10, progressRing.ringSize * 0.085)
         }
     }
 }

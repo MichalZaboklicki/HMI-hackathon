@@ -17,6 +17,7 @@ ScrollView {
     required property int liveHeartRate
     required property int readinessScore
     property bool compact: false
+    readonly property bool stackedGoalPanels: compact || width < 980
 
     contentWidth: availableWidth
 
@@ -142,14 +143,15 @@ ScrollView {
 
         GridLayout {
             Layout.fillWidth: true
-            columns: dashboardPage.compact ? 1 : 2
+            columns: dashboardPage.stackedGoalPanels ? 1 : 2
             columnSpacing: 18
             rowSpacing: 18
 
             SectionPanel {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 260
+                Layout.preferredHeight: dashboardPage.compact ? 430 : 222
                 title: qsTr("Daily Goal Progress")
+                titleHorizontalAlignment: dashboardPage.compact ? Text.AlignHCenter : Text.AlignLeft
 
                 GridLayout {
                     Layout.fillWidth: true
@@ -159,9 +161,10 @@ ScrollView {
                     rowSpacing: 14
 
                     ProgressRing {
-                        Layout.preferredWidth: 142
-                        Layout.preferredHeight: 142
-                        Layout.alignment: Qt.AlignVCenter
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: dashboardPage.compact ? 112 : 96
+                        Layout.preferredHeight: dashboardPage.compact ? 112 : 96
+                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                         label: qsTr("Steps")
                         value: qsTr("%1%").arg(Math.round(dashboardPage.steps / dashboardPage.stepGoal * 100))
                         progress: dashboardPage.steps / dashboardPage.stepGoal
@@ -169,9 +172,10 @@ ScrollView {
                     }
 
                     ProgressRing {
-                        Layout.preferredWidth: 142
-                        Layout.preferredHeight: 142
-                        Layout.alignment: Qt.AlignVCenter
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: dashboardPage.compact ? 112 : 96
+                        Layout.preferredHeight: dashboardPage.compact ? 112 : 96
+                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                         label: qsTr("Move")
                         value: qsTr("%1%").arg(Math.round(dashboardPage.calories / dashboardPage.calorieGoal * 100))
                         progress: dashboardPage.calories / dashboardPage.calorieGoal
@@ -179,9 +183,10 @@ ScrollView {
                     }
 
                     ProgressRing {
-                        Layout.preferredWidth: 142
-                        Layout.preferredHeight: 142
-                        Layout.alignment: Qt.AlignVCenter
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: dashboardPage.compact ? 112 : 96
+                        Layout.preferredHeight: dashboardPage.compact ? 112 : 96
+                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                         label: qsTr("Active")
                         value: qsTr("%1%").arg(Math.round(dashboardPage.activeMinutes / dashboardPage.activeGoal * 100))
                         progress: dashboardPage.activeMinutes / dashboardPage.activeGoal
@@ -191,8 +196,8 @@ ScrollView {
             }
 
             SectionPanel {
-                Layout.fillWidth: dashboardPage.compact
-                Layout.preferredWidth: dashboardPage.compact ? -1 : 330
+                Layout.fillWidth: dashboardPage.stackedGoalPanels
+                Layout.preferredWidth: dashboardPage.stackedGoalPanels ? -1 : 330
                 Layout.preferredHeight: 260
                 title: qsTr("Health Status")
 
@@ -226,11 +231,13 @@ ScrollView {
             Layout.fillWidth: true
             Layout.preferredHeight: 230
             title: qsTr("This Week")
+            titleHorizontalAlignment: Text.AlignHCenter
 
             RowLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                spacing: 24
+                Layout.alignment: Qt.AlignHCenter
+                spacing: dashboardPage.compact ? 10 : 24
 
                 Repeater {
                     model: [0.72, 0.58, 0.91, 0.64, 0.83, 0.47, 0.76]

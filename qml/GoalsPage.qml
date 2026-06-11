@@ -45,12 +45,19 @@ ScrollView {
             SectionPanel {
                 Layout.fillWidth: goalsPage.compact
                 Layout.preferredWidth: goalsPage.compact ? -1 : 360
-                Layout.preferredHeight: 330
+                Layout.preferredHeight: 380
                 title: qsTr("Achievements")
 
-                MetricTile { Layout.fillWidth: true; Layout.preferredHeight: 82; label: qsTr("Current streak"); value: "12"; unit: qsTr("days"); accent: "#29d17d" }
-                MetricTile { Layout.fillWidth: true; Layout.preferredHeight: 82; label: qsTr("Weekly report"); value: "4"; unit: qsTr("workouts"); accent: "#4aa3ff" }
-                MetricTile { Layout.fillWidth: true; Layout.preferredHeight: 82; label: qsTr("Monthly badges"); value: "7"; unit: qsTr("earned"); accent: "#ffd166" }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 10
+                    Layout.rightMargin: 10
+                    spacing: 12
+
+                    MetricTile { Layout.fillWidth: true; Layout.preferredHeight: 86; label: qsTr("Current streak"); value: "12"; unit: qsTr("days"); accent: "#29d17d" }
+                    MetricTile { Layout.fillWidth: true; Layout.preferredHeight: 86; label: qsTr("Weekly report"); value: "4"; unit: qsTr("workouts"); accent: "#4aa3ff" }
+                    MetricTile { Layout.fillWidth: true; Layout.preferredHeight: 86; label: qsTr("Monthly badges"); value: "7"; unit: qsTr("earned"); accent: "#ffd166" }
+                }
             }
         }
     }

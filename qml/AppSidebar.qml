@@ -31,18 +31,18 @@ Rectangle {
         }
     }
 
-    function navGlyph(index) {
+    function navIcon(index) {
         switch (index) {
         case 0:
-            return "#"
+            return "qrc:/qt/qml/FitnessTracker/icons/dashboard.png"
         case 1:
-            return ">"
+            return "qrc:/qt/qml/FitnessTracker/icons/activity.png"
         case 2:
-            return "+"
+            return "qrc:/qt/qml/FitnessTracker/icons/health.png"
         case 3:
-            return "o"
+            return "qrc:/qt/qml/FitnessTracker/icons/goals.png"
         default:
-            return "*"
+            return "qrc:/qt/qml/FitnessTracker/icons/coach.svg"
         }
     }
 
@@ -80,19 +80,34 @@ Rectangle {
 
                     Layout.fillWidth: true
                     Layout.preferredHeight: 46
-                    text: sidebar.navGlyph(index) + "  " + sidebar.navLabel(index)
+                    text: sidebar.navLabel(index)
                     checkable: true
                     checked: sidebar.selectedPage === index
                     onClicked: sidebar.pageSelected(index)
 
-                    contentItem: Label {
-                        text: navButton.text
-                        color: navButton.checked ? "#10151b" : "#d8e1ea"
-                        font.pixelSize: 14
-                        font.bold: navButton.checked
-                        verticalAlignment: Text.AlignVCenter
-                        leftPadding: 12
-                        elide: Text.ElideRight
+                    contentItem: RowLayout {
+                        spacing: 10
+
+                        Image {
+                            Layout.preferredWidth: 22
+                            Layout.preferredHeight: 22
+                            source: sidebar.navIcon(navButton.index)
+                            sourceSize.width: 24
+                            sourceSize.height: 24
+                            fillMode: Image.PreserveAspectFit
+                            asynchronous: true
+                            opacity: navButton.checked ? 1.0 : 0.78
+                        }
+
+                        Label {
+                            Layout.fillWidth: true
+                            text: navButton.text
+                            color: navButton.checked ? "#10151b" : "#d8e1ea"
+                            font.pixelSize: 14
+                            font.bold: navButton.checked
+                            verticalAlignment: Text.AlignVCenter
+                            elide: Text.ElideRight
+                        }
                     }
 
                     background: Rectangle {

@@ -7,6 +7,7 @@ Rectangle {
 
     default property alias content: body.data
     property string title: ""
+    property int titleHorizontalAlignment: Text.AlignLeft
 
     radius: 8
     color: "#17212b"
@@ -26,6 +27,7 @@ Rectangle {
             font.pixelSize: 18
             font.bold: true
             visible: sectionPanel.title.length > 0
+            horizontalAlignment: sectionPanel.titleHorizontalAlignment
             elide: Text.ElideRight
         }
     }

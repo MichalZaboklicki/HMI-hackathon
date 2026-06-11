@@ -7,6 +7,9 @@ ScrollView {
 
     required property int readinessScore
     property bool compact: false
+    readonly property int plannerColumns: compact ? 1 : width < 980 ? 2 : 4
+    readonly property int plannerTileHeight: compact ? 92 : plannerColumns === 2 ? 116 : 190
+    readonly property int plannerPanelHeight: compact ? 520 : plannerColumns === 2 ? 360 : 320
 
     contentWidth: availableWidth
 
@@ -66,20 +69,20 @@ ScrollView {
 
         SectionPanel {
             Layout.fillWidth: true
-            Layout.preferredHeight: 320
+            Layout.preferredHeight: coachPage.plannerPanelHeight
             title: qsTr("Smart Workout Planner")
 
             GridLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                columns: coachPage.compact ? 1 : 4
+                columns: coachPage.plannerColumns
                 columnSpacing: 14
                 rowSpacing: 14
 
-                MetricTile { Layout.fillWidth: true; Layout.fillHeight: true; label: qsTr("Weight loss"); value: qsTr("Zone 2"); unit: qsTr("45 min"); accent: "#29d17d" }
-                MetricTile { Layout.fillWidth: true; Layout.fillHeight: true; label: qsTr("Running"); value: qsTr("Tempo"); unit: qsTr("6 km"); accent: "#ff7a59" }
-                MetricTile { Layout.fillWidth: true; Layout.fillHeight: true; label: qsTr("Muscle gain"); value: qsTr("Upper"); unit: qsTr("4 sets"); accent: "#ffd166" }
-                MetricTile { Layout.fillWidth: true; Layout.fillHeight: true; label: qsTr("General fitness"); value: qsTr("Mobility"); unit: qsTr("20 min"); accent: "#4aa3ff" }
+                MetricTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; label: qsTr("Weight loss"); value: qsTr("Zone 2"); unit: qsTr("45 min"); accent: "#29d17d" }
+                MetricTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; label: qsTr("Running"); value: qsTr("Tempo"); unit: qsTr("6 km"); accent: "#ff7a59" }
+                MetricTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; label: qsTr("Muscle gain"); value: qsTr("Upper"); unit: qsTr("4 sets"); accent: "#ffd166" }
+                MetricTile { Layout.fillWidth: true; Layout.preferredHeight: coachPage.plannerTileHeight; label: qsTr("General fitness"); value: qsTr("Mobility"); unit: qsTr("20 min"); accent: "#4aa3ff" }
             }
         }
     }

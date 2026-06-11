@@ -9,6 +9,7 @@ ScrollView {
 
     required property int liveHeartRate
     property bool compact: false
+    readonly property bool stackedTrendPanels: compact || width < 980
 
     contentWidth: availableWidth
 
@@ -59,7 +60,7 @@ ScrollView {
 
         GridLayout {
             Layout.fillWidth: true
-            columns: healthPage.compact ? 1 : 2
+            columns: healthPage.stackedTrendPanels ? 1 : 2
             columnSpacing: 18
             rowSpacing: 18
 
@@ -67,11 +68,13 @@ ScrollView {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 260
                 title: qsTr("Sleep Trend")
+                titleHorizontalAlignment: Text.AlignHCenter
 
                 RowLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    spacing: 24
+                    Layout.alignment: Qt.AlignHCenter
+                    spacing: healthPage.compact ? 10 : 24
 
                     Repeater {
                         model: [0.78, 0.64, 0.92, 0.70, 0.86, 0.58, 0.88]
@@ -91,8 +94,8 @@ ScrollView {
             }
 
             SectionPanel {
-                Layout.fillWidth: healthPage.compact
-                Layout.preferredWidth: healthPage.compact ? -1 : 360
+                Layout.fillWidth: healthPage.stackedTrendPanels
+                Layout.preferredWidth: healthPage.stackedTrendPanels ? -1 : 360
                 Layout.preferredHeight: 260
                 title: qsTr("Recovery Signals")
 
